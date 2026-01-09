@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>InfluenceGuard Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #cc0000;
+        }
+        .caption-test {
+            background: black;
+            color: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .ytp-caption-segment {
+            display: inline;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>InfluenceGuard Extension Test Page</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Misleading Claims</h2>
+        <p>Click the buttons below to simulate different types of financial claims:</p>
+        
+        <button onclick="simulateCaption('Guaranteed 1000% returns in just 7 days!')">Test Misleading Claim</button>
+        <button onclick="simulateCaption('Make money fast with our secret system!')">Test Get-Rich-Quick</button>
+        <button onclick="simulateCaption('No risk investment opportunity - 100% guaranteed!')">Test No-Risk Claim</button>
+        <button onclick="simulateCaption('Learn about investment strategies and financial planning.')">Test Safe Content</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Caption Simulation</h2>
+        <div class="caption-test">
+            <div class="ytp-caption-segment" id="caption-display">Click a button above to test</div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Backend Test</h2>
+        <button onclick="testBackend()">Test Backend Connection</button>
+        <div id="backend-result" style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;"></div>
+    </div>
+    
+    <script>
+        // Simulate caption changes
+        function simulateCaption(text) {
+            const captionDiv = document.getElementById('caption-display');
+            captionDiv.textContent = text;
+            
+            // Trigger a DOM mutation to simulate YouTube caption changes
+            const event = new Event('DOMNodeInserted', { bubbles: true });
+            captionDiv.dispatchEvent(event);
+            
+            console.log('Simulated caption:', text);
+        }
+        
+        // Test backend connection
+        async function testBackend() {
+            const resultDiv = document.getElementById('backend-result');
+            resultDiv.innerHTML = 'Testing backend connection...';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: 'Guaranteed 1000% returns in just 7 days!'
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `
+                        <strong>Backend Response:</strong><br>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `<strong>Error:</strong> ${response.status} ${response.statusText}`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<strong>Error:</strong> ${error.message}`;
+            }
+        }
+        
+        // Auto-test when page loads
+        setTimeout(() => {
+            console.log('InfluenceGuard test page loaded');
+            if (typeof window.InfluenceGuard !== 'undefined') {
+                console.log('InfluenceGuard extension detected');
+            } else {
+                console.log('InfluenceGuard extension not detected - make sure it\'s loaded');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfluenceGuard Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 350px;
+      min-height: 400px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      padding: 0;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 3px solid #667eea;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      color: #667eea;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .header .shield-icon {
+      font-size: 28px;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .content {
+      background: white;
+      padding: 20px;
+    }
+
+    .status-card {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: white;
+      margin-bottom: 10px;
+    }
+
+    .status-indicator.active {
+      color: #28a745;
+    }
+
+    .status-indicator.inactive {
+      color: #dc3545;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .settings-section {
+      margin-bottom: 20px;
+    }
+
+    .settings-section h2 {
+      font-size: 16px;
+      color: #667eea;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: background 0.3s;
+    }
+
+    .setting-item:hover {
+      background: #e9ecef;
+    }
+
+    .setting-label {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .setting-description {
+      font-size: 11px;
+      color: #666;
+      margin-top: 3px;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 26px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #667eea;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* Slider for sensitivity */
+    .sensitivity-slider {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .sensitivity-slider input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 5px;
+      background: #d3d3d3;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .sensitivity-slider input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #667eea;
+      cursor: pointer;
+    }
+
+    .sensitivity-slider input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #667eea;
+      cursor: pointer;
+      border: none;
+    }
+
+    .sensitivity-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      border: 2px solid #e9ecef;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #667eea;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .footer {
+      background: white;
+      padding: 15px 20px;
+      text-align: center;
+      border-top: 1px solid #e9ecef;
+    }
+
+    .footer button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .footer button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .footer button:active {
+      transform: translateY(0);
+    }
+
+    .version {
+      font-size: 10px;
+      color: #999;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>
+      <span class="shield-icon">🛡️</span>
+      InfluenceGuard
+    </h1>
+    <p>Protect yourself from misleading content</p>
+  </div>
+
+  <div class="content">
+    <!-- Status Card -->
+    <div class="status-card">
+      <div class="status-indicator active" id="statusIndicator">
+        <span class="status-dot"></span>
+        <span id="statusText">Protection Active</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-number" id="analysisCount">0</div>
+          <div class="stat-label">Analyzed</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="riskCount">0</div>
+          <div class="stat-label">Risks Found</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Section -->
+    <div class="settings-section">
+      <h2>⚙️ Settings</h2>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">Enable Protection</div>
+          <div class="setting-description">Analyze captions for risky content</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="enableProtection" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button id="clearDataBtn">Clear Statistics</button>
+    <div class="version">Version 1.1.0</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
